@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-mobile: 375px;
+  --breakpoint-desktop: 1440px;
+
+  --font-raleway: "Raleway", sans-serif;
+
+  --background-image-gradient-bar: linear-gradient(
+    to right,
+    hsl(6 100% 80%),
+    hsl(335 100% 65%)
+  );
+
+  --color-blue-200: hsl(243, 100%, 93%);
+  --color-grayish-blue: hsl(229, 7%, 55%);
+  --color-blue-850: hsl(228, 56%, 26%);
+  --color-blue-950: hsl(229, 57%, 11%);
+}
+
+.icons {
+  @apply bg-blue-950 rounded-2xl h-[60px] w-[60px] flex items-center justify-center;
+}
+
+.images {
+  @apply h-[25px] w-[30px];
+}
+
+body {
+  height: 100vh; /* full viewport height */
+  position: relative;
+  background-color: hsl(229, 57%, 11%);
+  overflow: hidden;
+}
+
+/* Bottom half image */
+body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%; /* bottom half */
+  background: url("../images/bg-desktop.png") no-repeat center center;
+  background-size: cover; /* scale image to cover entire bottom half */
+  z-index: -1;
+}
